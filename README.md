@@ -39,7 +39,7 @@
 
 | ボタン | リンク先 |
 | --- | --- |
-| 8x9上級コース | [上級コース教材](https://8x9.notion.site/8x9-9d2c09c50df047fd9d2779629bd6be53?pvs=143) |
+| 8x9craft crab API | [上級コース補助教材](https://8x9.jp/hc/api/) |
 | ピクトグラミング | [ピクトグラミング](https://pictogramming.org/toppage/) |
 | stretch3 | [機械学習を体験しよう](https://stretch3.champierre.com/) |
 | NASサーバー | [ファイル保存](https://iot.myasustor.com:8801/portal/?6ADC2DCA) |
