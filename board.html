@@ -26,12 +26,15 @@ footer{
  position:absolute;bottom:3%;left:3%;right:3%;height:16%;
  display:grid;grid-template-rows:100%;grid-template-columns:16% 68% 16%;align-items:center;
 }
-#hakkun{height:100%;width:100%;object-position:center}
+#hakkun{
+ height:100%;aspect-ratio:1;justify-self:center;
+ background:url("img/hakkun_poses.png") 3.49% 79.32% / 458.33% auto no-repeat;
+}
 #logo{width:94%;height:auto;justify-self:end}
 #en,h1{position:absolute;margin:0;line-height:1.1}
-#en{top:4%;width:100%;text-indent:.055em;font:700 calc(5.4 * var(--u))/1.1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.055em}
+#en{top:12%;width:100%;text-indent:.055em;font:700 calc(5 * var(--u))/1.1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.055em}
 h1{
- top:48%;width:100%;transform:translateY(-50%);color:var(--color);
+ top:51%;width:100%;transform:translateY(-50%);color:var(--color);
  font-size:calc(30 * var(--u));letter-spacing:.055em;text-indent:.055em;
  font-weight:400;font-synthesis:none;white-space:pre-line
 }
@@ -40,7 +43,7 @@ h1 img{display:block;margin:auto;height:auto;max-width:96%}
 h1 img+img{margin-top:.12em}
 .useFont h1{font-family:PlateRound,sans-serif;font-weight:400}
 .long h1{font-size:calc(20.5 * var(--u))}
-.trial h1{font-size:calc(16.8 * var(--u));top:48%}
+.trial h1{font-size:calc(16.8 * var(--u));top:52%}
 p{
  margin:0;white-space:nowrap;text-align:center;
  font-size:calc(3.25 * var(--u));font-weight:700;line-height:1.2;
@@ -58,7 +61,7 @@ button[aria-pressed=true]{background:#23323e;color:white}
 <div id="en" lang="en"></div>
 <h1></h1>
 <footer>
-<img id="hakkun" alt="はっくん" src="img/hakkun_wink.png">
+<span id="hakkun" role="img" aria-label="パソコンで勉強するはっくん"></span>
 <p></p>
 <img id="logo" alt="8×9 ハック キッズプログラミングスクール AI" src="img/logo_new_ver1b.png">
 </footer>
@@ -106,7 +109,7 @@ function show(n){
 }
 function select(n){clearInterval(timer);timer=null;show(n)}
 function add(label,action){
- const b=document.createElement('button');b.textContent=label;b.onclick=action;menu.append(b);
+ const b=document.createElement('button');b.textContent=label;b.onclick=action;menu.append(b);return b;
 }
 cards.forEach(([name],i)=>add(name,()=>select(i)));
 add('5秒ごとに試す',()=>{select(index);timer=setInterval(()=>show(index+1),5000)});
@@ -138,6 +141,25 @@ add('端末の丸ゴシック',()=>{
  select(index);
 });
 add('フォントファイルを試す',()=>{picker.value='';picker.click()});
+const fullscreenHelp='この画面では全画面表示を開始できません。Safariの共有メニューから「ホーム画面に追加」を選び、ウェブアプリとして開いてください。';
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const fullButton=add('全画面表示',async()=>{
+ const leaving=isFull();
+ const target=leaving?document:document.documentElement;
+ const method=leaving?(document.exitFullscreen||document.webkitExitFullscreen)
+                     :(target.requestFullscreen||target.webkitRequestFullscreen);
+ if(!method){alert(fullscreenHelp);return}
+ try{
+   if(!leaving && target.requestFullscreen)await target.requestFullscreen({navigationUI:'hide'});
+   else await method.call(target);
+   menu.hidden=true;
+ }catch{alert(leaving?'全画面表示を終了できませんでした。':fullscreenHelp)}
+});
+function updateFullButton(){
+ fullButton.textContent=isFull()?'全画面を終了':'全画面表示';
+}
+document.addEventListener('fullscreenchange',updateFullButton);
+document.addEventListener('webkitfullscreenchange',updateFullButton);
 function toggle(){
  if(timer)select(index);
  menu.hidden=!menu.hidden;
