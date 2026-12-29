@@ -18,22 +18,29 @@ article{
  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif
 }
 img{object-fit:contain}
-footer{position:absolute;bottom:2%;left:3%;right:2%;height:16%;display:flex;align-items:center;gap:2%}
-#hakkun{height:100%;width:12%;object-position:left center}
-#logo{margin-left:auto;width:15%;height:100%;object-position:right center}
+footer{
+ position:absolute;bottom:3%;left:3%;right:3%;height:16%;
+ display:grid;grid-template-rows:100%;grid-template-columns:16% 68% 16%;align-items:center;
+}
+#hakkun{height:100%;width:100%;object-position:center}
+#logo{width:94%;height:auto;justify-self:end}
 #en,h1{position:absolute;margin:0;line-height:1.1}
-#en{top:3%;width:100%;font:700 calc(5.4 * var(--u))/1.1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.055em}
+#en{top:4%;width:100%;text-indent:.055em;font:700 calc(5.4 * var(--u))/1.1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.055em}
 h1{
  top:48%;width:100%;transform:translateY(-50%);color:var(--color);
  font-size:calc(30 * var(--u));letter-spacing:.055em;text-indent:.055em;
- font-weight:700;white-space:pre-line
+ font-weight:400;font-synthesis:none;white-space:pre-line
 }
 h1 img{display:block;margin:auto;height:auto;max-width:96%}
 h1 img+img{margin-top:.12em}
 .useFont h1{font-family:PlateRound,sans-serif;font-weight:400}
 .long h1{font-size:calc(20.5 * var(--u))}
 .trial h1{font-size:calc(16.8 * var(--u));top:48%}
-p{margin:0;white-space:nowrap;font-size:calc(3.12 * var(--u));font-weight:700}
+p{
+ margin:0;white-space:nowrap;text-align:center;
+ font-size:calc(3.25 * var(--u));font-weight:700;line-height:1.2;
+ hanging-punctuation:allow-end;
+}
 rt{font-size:.5em}
 nav{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#fff;padding:8px;box-shadow:0 3px 28px #0003;border-radius:18px;width:max-content;max-width:92vw;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
 nav[hidden]{display:none}
@@ -86,7 +93,7 @@ function show(n){
    }));
  }
  document.querySelector('#en').textContent=en;
- document.querySelector('p').innerHTML=trial?'どうぞ靴を脱いでお入りください。':
+ document.querySelector('p').innerHTML=trial?'どうぞ<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>いでお<ruby>入<rt>はい</rt></ruby>りください。':
  [2,3].includes(index)?'<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は<ruby>挨拶<rt>あいさつ</rt></ruby>を忘れずに！':
  '<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は<ruby>挨拶<rt>あいさつ</rt></ruby>をしよう'+(index===1?'':'ね')+'！';
  document.title=name+' | 8×9 コースプレート';
