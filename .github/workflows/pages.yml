@@ -35,7 +35,8 @@ jobs:
       - name: 公開ファイルを準備
         run: |
           mkdir -p public/data public/img
-          mkdir -p public/plates
+          mkdir -p public/plates public/fonts
+          cp fonts/zen-footer.ttf fonts/OFL.txt public/fonts/
           cp plates/*.svg public/plates/
           cp index.html style.css lessons.js admin.html admin.css board.html board-schedule.js board.webmanifest public/
           cp data/lessons.json public/data/
