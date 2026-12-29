@@ -41,6 +41,12 @@ body {
   margin: 0;
   padding: 0;
 }
+/* Keep the outer color edge-to-edge, while reserving matching space for
+   the status bar and the home indicator inside the fullscreen surface. */
+#display.is-full article {
+  --edge: max(4%, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px));
+  height: calc(100% - 2 * var(--edge));
+}
 #surface {
   position: absolute;
   top: 0;
@@ -51,8 +57,9 @@ body {
   overflow: hidden;
 }
 #viewportDebug {
+  white-space: pre-wrap;
   position: absolute;
-  bottom: 0;
+  bottom: max(4px, env(safe-area-inset-bottom, 0px));
   left: 0;
   background: #222;
   color: white;

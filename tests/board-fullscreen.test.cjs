@@ -18,9 +18,28 @@ for (let i = 0; i < 3; i++) {
   });
 }
 assert.deepEqual(bounds({ top: 0, height: 744 }, { ...viewport, offsetTop: 48 }, true, screen), {
-  top: 48,
+  top: 0,
   height: null,
 });
 assert.equal(bounds(shifted, { ...viewport, scale: 2 }, true, screen), null);
 assert.deepEqual(bounds({ top: 0, height: 744 }, viewport, true, screen), { top: 0, height: null });
+
+// Leave windowed offsets intact, but do not apply them again on entry.
+for (const offsetTop of [60, 32, 0]) {
+  const moving = { ...viewport, height: 684, offsetTop };
+  assert.deepEqual(bounds({ top: 0, height: 744 }, moving, true, screen), { top: 0, height: null });
+  assert.deepEqual(bounds({ top: 0, height: 684 }, moving, false, screen), {
+    top: offsetTop,
+    height: null,
+  });
+}
+
+// iPad Safari reports portrait screen dimensions even in landscape.
+// Keep the actual usable height when the browser reserves system bars.
+for (const height of [684, 744]) {
+  assert.deepEqual(
+    bounds({ top: 0, height }, { ...viewport, height }, true, { width: 744, height: 1133 }),
+    { top: 0, height: null },
+  );
+}
 console.log('PASS board bounds and fullscreen exit');

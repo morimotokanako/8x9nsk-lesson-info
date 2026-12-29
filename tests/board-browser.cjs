@@ -58,6 +58,27 @@ async function test() {
       }
       await menu();
       await tap('全画面表示');
+      // Reproduce the toolbar changing its offset while already fullscreen.
+      if (i === 0) {
+        await page.waitForFunction(() => !!document.fullscreenElement);
+        for (const offset of [60, 32, 0]) {
+          const top = await page.evaluate(async (value) => {
+            Object.defineProperty(visualViewport, 'offsetTop', {
+              configurable: true,
+              get: () => value,
+            });
+            visualViewport.dispatchEvent(new Event('resize'));
+            await new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            );
+            return document.querySelector('main').getBoundingClientRect().top;
+          }, offset);
+          assert(Math.abs(top) < 1);
+        }
+        await page.evaluate(() => {
+          delete visualViewport.offsetTop;
+        });
+      }
       // Simulate a late shift of the outside frame that persists after exit.
       if (i === 2)
         await page.evaluate(() => {

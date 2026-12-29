@@ -6,9 +6,14 @@ function boardBounds(rect, viewport, full, screenSize) {
   const { width, height, offsetTop, scale } = viewport;
   if (scale !== 1 || !width || !height) return null;
   const screenMatches = full && Math.abs(screenSize.width - width) <= 1;
-  const targetHeight = screenMatches ? screenSize.height : height;
+  // In fullscreen Safari moves its toolbars independently of the fullscreen
+  // element. The visual viewport's transient offset is not a document scroll.
+  const targetHeight = full
+    ? Math.max(rect.height, height, screenMatches ? screenSize.height : 0)
+    : height;
+  const origin = full ? 0 : offsetTop;
   return {
-    top: Math.round(offsetTop - rect.top),
+    top: Math.round(origin - rect.top) || 0,
     height: Math.abs(rect.height - targetHeight) > 1 ? targetHeight : null,
   };
 }
@@ -24,6 +29,8 @@ function installBoardFullscreen({ host, surface, menu, button }) {
     debug.id = 'viewportDebug';
     surface.append(debug);
   }
+  // Keep the transition visible in a screenshot taken after Safari settles.
+  let samples = [];
   let frame = 0;
   let pending = [];
   function align() {
@@ -40,21 +47,35 @@ function installBoardFullscreen({ host, surface, menu, button }) {
     if (!bounds) return;
     surface.style.top = bounds.top + 'px';
     surface.style.height = bounds.height === null ? '' : bounds.height + 'px';
-    if (debug)
-      debug.textContent = [
-        full ? 'FULL' : 'WINDOW',
-        view.width + '×' + view.height,
-        'screen ' + screen.width + '×' + screen.height,
-        'visual ' + visual?.height + ' @' + view.offsetTop,
-        'scroll ' + window.scrollY,
-        'host ' + rect.top + '/' + rect.height,
-        'surface ' + surface.getBoundingClientRect().top + '/' + surface.clientHeight,
-      ].join(' | ');
+    if (debug) {
+      const card = surface.querySelector('article').getBoundingClientRect();
+      const sample = [view.height, view.offsetTop, rect.top, card.top, view.height - card.bottom]
+        .map(Math.round)
+        .join('/');
+      if (samples[samples.length - 1] !== sample) {
+        samples.push(sample);
+        if (samples.length > 5) samples.splice(1, 1);
+      }
+      debug.textContent =
+        [
+          full ? 'v22 FULL' : 'v22 WINDOW',
+          view.width + '×' + view.height,
+          'screen ' + screen.width + '×' + screen.height,
+          'visual ' + visual?.height + ' @' + view.offsetTop,
+          'scroll ' + window.scrollY,
+          'host ' + rect.top + '/' + rect.height,
+          'surface ' + surface.getBoundingClientRect().top + '/' + surface.clientHeight,
+        ].join(' | ') +
+        '\nH/offset/host/top/bottom  ' +
+        samples.join(' → ');
+    }
   }
   function queueAlign() {
     if (!frame) frame = requestAnimationFrame(align);
   }
   function settle() {
+    if (host.classList.contains('is-full') !== isFull()) samples = [];
+    host.classList.toggle('is-full', isFull());
     button.textContent = isFull() ? '全画面を終了' : '全画面表示';
     pending.forEach(clearTimeout);
     function restore() {
