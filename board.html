@@ -10,14 +10,16 @@
 <title>8×9 コースプレート</title>
 <style>
 @font-face{font-family:"Zen Maru Gothic";src:url("fonts/zen-footer.ttf") format("truetype");font-weight:700;font-display:swap}
+html,body{width:100%;height:100%;overflow:hidden}
 body{margin:0;background:white;font-family:system-ui}
 main{
- position:fixed;inset:0;display:grid;place-items:center;touch-action:pan-y pinch-zoom;
+ position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;
+ display:flex;justify-content:center;align-items:center;touch-action:pan-y pinch-zoom;
  --u:min(1vw,1.45vh);background:var(--color);user-select:none;-webkit-user-select:none;
  -webkit-touch-callout:none
 }
 article{
- position:relative;width:calc(94 * var(--u));height:min(92%, 69vw);
+ position:relative;width:calc(94 * var(--u));height:92%;max-height:69vw;flex:none;
  border-radius:calc(2.3 * var(--u));background:#fff;color:#161413;
  text-align:center;pointer-events:none;
  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif
@@ -41,20 +43,29 @@ h1{
 }
 .grade h1{letter-spacing:.25em;text-indent:.25em}
 h1 img{display:block;margin:auto;height:auto;max-width:96%}
-h1 img+img{margin-top:.12em}
-.long h1{font-size:calc(22.5 * var(--u));letter-spacing:0;text-indent:0}
-.trial h1,.craft h1{top:51%;font-size:calc(17 * var(--u));letter-spacing:0;text-indent:0}
+/* Use the same scale for both Minecraft lines (1000 SVG units per em). */
+.grade h1 img{width:2.25em}
+.beginner h1{color:#7BB64F}
+.long h1,.trial h1,.craft h1{letter-spacing:0;text-indent:0}
+.long h1{font-size:calc(24.5 * var(--u))}
+.long h1 img{width:3.584em}
+.trial h1{font-size:calc(18.5 * var(--u))}
+.trial h1 img{width:1.961em}
+.trial h1 img+img{font-size:.72em;width:3.369em;margin-top:.18em}
 .craft #hakkun{background:url("plates/creeper.svg") center / 81% no-repeat}
-.craft h1{font-size:calc(13 * var(--u))}
-.craft h1 img+img{width:3.1em;margin-top:.23em}
-.scheduled.craft h1 img+img{width:2.65em}
+.craft h1{font-size:calc(14 * var(--u));top:51.5%}
+.craft h1 img{width:6.254em}
+.craft h1 img+img{width:1.902em;margin-top:.20em}
+.craft #en{top:9%}
 p{
  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif;
  margin:0;white-space:nowrap;text-align:left;
  font-size:calc(2.8 * var(--u));font-weight:bold;line-height:1.2;
 
 }
-rt{font-size:.5em}
+p:has(.reading){padding-top:.36em}
+.reading{display:inline-block;position:relative}
+.reading::before{content:attr(data-kana);display:block;position:absolute;left:50%;transform:translateX(-50%);bottom:89%;font-size:.5em;line-height:1;white-space:nowrap}
 nav{
  position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
  background:white;padding:16px;box-shadow:0 4px 36px #16253b38;border-radius:22px;
@@ -70,7 +81,8 @@ button[aria-pressed=true]{background:#23323e;color:white}
 #time{position:absolute;top:74%;width:100%;transform:translateY(-50%);font:bold calc(4.25 * var(--u))/1 "Arial Rounded MT Bold",sans-serif;font-variant-numeric:tabular-nums}
 .scheduled #en{top:5%}
 .scheduled h1{top:41%}
-.scheduled.trial h1{font-size:calc(14 * var(--u))}
+.scheduled.trial h1{font-size:calc(16.5 * var(--u))}
+.scheduled.craft h1{top:42%;font-size:calc(13.5 * var(--u))}
 article.notice h1{top:46%;font:700 calc(5.2 * var(--u))/1.45 "Hiragino Maru Gothic ProN",sans-serif;letter-spacing:0;text-indent:0;color:#24221f}
 article.multiple h1{font-size:calc(3.8 * var(--u))}
 nav{max-height:80vh;overflow:auto}
@@ -115,7 +127,7 @@ function show(n){
  const [name,en,color]=cards[index];
  stage.style.setProperty('--color',color);
  const trial=index===5;
- plate.className=['grade','grade','grade','grade','long','trial','craft'][index];
+ plate.className=['grade beginner','grade','grade','grade','long','trial','craft'][index];
  document.querySelector('#hakkun').setAttribute('aria-label',index===6?'クリーパー':'パソコンで勉強するはっくん');
  const title=document.querySelector('h1');
  title.setAttribute('aria-label',name);
@@ -124,14 +136,13 @@ function show(n){
      const image=new Image();
      image.alt='';
      image.onerror=()=>{if(title.contains(image))title.textContent=text};
-     image.src='plates/'+key+'.svg';
-     if(key!=='day')image.style.width=(index<4?2.25:key==='experience'?2:key==='minecraft'?7:4)+'em';
+     image.src='plates/'+key+'.svg?v=14';
      return image;
    }));
  document.querySelector('#en').textContent=en;
- document.querySelector('p').innerHTML=trial?'どうぞ<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>いでお<ruby>入<rt>はい</rt></ruby>りください。':
- [2,3].includes(index)?'<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は<ruby>挨拶<rt>あいさつ</rt></ruby>を忘れずに！':
- '<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は<ruby>挨拶<rt>あいさつ</rt></ruby>をしよう'+(index===1?'':'ね')+'！';
+ document.querySelector('p').innerHTML=trial?'どうぞ<span class="reading" data-kana="くつ">靴</span>を<span class="reading" data-kana="ぬ">脱</span>いでお<span class="reading" data-kana="はい">入</span>りください。':
+ [2,3].includes(index)?'<span class="reading" data-kana="はい">入</span>る<span class="reading" data-kana="とき">時</span>は<span class="reading" data-kana="あいさつ">挨拶</span>を忘れずに！':
+ '<span class="reading" data-kana="きょうしつ">教室</span>に<span class="reading" data-kana="はい">入</span>る<span class="reading" data-kana="とき">時</span>は<span class="reading" data-kana="あいさつ">挨拶</span>をしよう'+(index===1?'':'ね')+'！';
  document.title=name+' | 8×9 コースプレート';
  manualButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!automatic&&i===index)));
  menu.hidden=true;
@@ -165,7 +176,24 @@ const fullButton=add('全画面表示',async()=>{
    menu.hidden=true;
  }catch{alert(leaving?'全画面表示を終了できませんでした。':fullscreenHelp)}
 });
+// Re-measure after browser bars and fullscreen animations settle on iPad.
+function fitPlate(){
+ const view=window.visualViewport;
+ const height=view && view.scale===1 ? view.height : window.innerHeight;
+ if(!height)return;
+ stage.style.height=height+'px';
+ stage.style.setProperty('--u','min(1vw, '+(height*.0145)+'px)');
+}
+function resizePlate(){
+ requestAnimationFrame(fitPlate);
+}
+window.addEventListener('resize',resizePlate);
+window.addEventListener('pageshow',resizePlate);
+window.visualViewport?.addEventListener('resize',resizePlate);
+fitPlate();
 function updateFullButton(){
+ resizePlate();
+ setTimeout(fitPlate,450);
  fullButton.textContent=isFull()?'全画面を終了':'全画面表示';
 }
 document.addEventListener('fullscreenchange',updateFullButton);
