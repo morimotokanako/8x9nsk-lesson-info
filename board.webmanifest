@@ -1,0 +1,14 @@
+{
+  "name": "8×9 コースプレート",
+  "short_name": "コースプレート",
+  "lang": "ja",
+  "id": "./board.html",
+  "start_url": "./board.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#ffffff",
+  "icons": [
+    {"src": "./img/hakkun_wink.png", "sizes": "212x212", "type": "image/png"}
+  ]
+}
