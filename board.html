@@ -48,7 +48,7 @@ h1 img{display:block;margin:auto;height:auto;max-width:96%}
 .beginner h1{color:#7BB64F}
 .long h1,.trial h1,.craft h1{letter-spacing:0;text-indent:0}
 .long h1{font-size:calc(24.5 * var(--u))}
-.long h1 img{width:3.584em}
+.long h1 img{width:3.388em}
 .trial h1{font-size:calc(18.5 * var(--u))}
 .trial h1 img{width:1.961em}
 .trial h1 img+img{font-size:.72em;width:3.369em;margin-top:.18em}
@@ -137,7 +137,7 @@ function show(n){
      const image=new Image();
      image.alt='';
      image.onerror=()=>{if(title.contains(image))title.textContent=text};
-     image.src='plates/'+key+'.svg?v=14';
+     image.src='plates/'+key+'.svg?v=16';
      return image;
    }));
  document.querySelector('#en').textContent=en;
