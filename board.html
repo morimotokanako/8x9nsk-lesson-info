@@ -35,6 +35,7 @@ h1{
  font-size:calc(30 * var(--u));letter-spacing:.055em;text-indent:.055em;
  font-weight:400;font-synthesis:none;white-space:pre-line
 }
+article:not(.long):not(.trial) h1{letter-spacing:.5em;text-indent:.5em}
 h1 img{display:block;margin:auto;height:auto;max-width:96%}
 h1 img+img{margin-top:.12em}
 .useFont h1{font-family:PlateRound,sans-serif;font-weight:400}
@@ -91,7 +92,7 @@ function show(n){
      image.alt='';
      image.onerror=()=>{if(title.contains(image))title.textContent=text};
      image.src='plates/'+key+'.svg';
-     image.style.width=(index<4?2:4)+'em';
+     image.style.width=(index<4?2.5:4)+'em';
      return image;
    }));
  }
