@@ -28,7 +28,7 @@ function selectLessons(data, now = Date.now()) {
 
 if (typeof module !== 'undefined') module.exports = { selectLessons };
 
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && document.getElementById('lesson-content')) {
   const content = document.getElementById('lesson-content');
   const updatedNode = document.getElementById('lesson-updated');
   const dateFormat = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', weekday: 'short' });
