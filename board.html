@@ -10,13 +10,21 @@
 <title>8×9 コースプレート</title>
 <style>
 @font-face{font-family:"Zen Maru Gothic";src:url("fonts/zen-footer.ttf") format("truetype");font-weight:700;font-display:swap}
-html,body{width:100%;height:100%;overflow:hidden}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:white;font-family:system-ui}
+/* The fullscreen element is the entire board, including its menu.
+   Size children from this box, independent of Safari's toolbar measurements. */
+#display{position:fixed;inset:0;overflow:hidden;container-type:size}
+#display:fullscreen{width:100%;height:100%;margin:0;padding:0}
+#display:-webkit-full-screen{width:100%;height:100%;margin:0;padding:0}
 main{
- position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;
+ position:absolute;inset:0;
  display:flex;justify-content:center;align-items:center;touch-action:pan-y pinch-zoom;
  --u:min(1vw,1.45vh);background:var(--color);user-select:none;-webkit-user-select:none;
  -webkit-touch-callout:none
+}
+@supports (width:1cqh){
+ main{--u:min(1cqw,1.45cqh)}
 }
 article{
  position:relative;width:calc(94 * var(--u));height:92%;max-height:69vw;flex:none;
@@ -71,7 +79,7 @@ p:has(.reading){padding-top:.36em}
 .reading{display:inline-block;position:relative}
 .reading::before{content:attr(data-kana);display:block;position:absolute;left:50%;transform:translateX(-50%);bottom:89%;font-size:.5em;line-height:1;white-space:nowrap}
 nav{
- position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
  background:white;padding:16px;box-shadow:0 4px 36px #16253b38;border-radius:22px;
  width:min(720px,88vw);border:1px solid #dbe2e4;
 }
@@ -93,6 +101,7 @@ nav{max-height:80vh;overflow:auto}
 .status{width:100%;text-align:center;padding:0 0 13px;font-weight:bold}
 </style>
 <body>
+<div id="display">
 <main tabindex="0" aria-label="タップでメニュー、左右スワイプで切り替え">
 <article id="plate">
 <div id="en" lang="en"></div>
@@ -110,6 +119,7 @@ nav{max-height:80vh;overflow:auto}
 <div id="rooms" class="choices"></div>
 <div id="manual" class="choices" hidden></div>
 </nav>
+</div>
 <script src="lessons.js?v=board1"></script>
 <script src="board-schedule.js"></script>
 <script>
@@ -166,34 +176,20 @@ const fullscreenHelp='このブラウザでは全画面に切り替えられま�
 const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const fullButton=add('全画面表示',async()=>{
  const leaving=isFull();
- const target=leaving?document:document.documentElement;
+ const target=leaving?document:document.getElementById('display');
  const method=leaving?(document.exitFullscreen||document.webkitExitFullscreen)
                      :(target.requestFullscreen||target.webkitRequestFullscreen);
  if(!method){alert(fullscreenHelp);return}
+ fullButton.blur();
+ menu.hidden=true;
+ window.scrollTo(0,0);
  try{
    if(!leaving && target.requestFullscreen)await target.requestFullscreen({navigationUI:'hide'});
    else await method.call(target);
-   menu.hidden=true;
- }catch{alert(leaving?'全画面表示を終了できませんでした。':fullscreenHelp)}
+ }catch{menu.hidden=false;alert(leaving?'全画面表示を終了できませんでした。':fullscreenHelp)}
 });
-// Re-measure after browser bars and fullscreen animations settle on iPad.
-function fitPlate(){
- const view=window.visualViewport;
- const height=view && view.scale===1 ? view.height : window.innerHeight;
- if(!height)return;
- stage.style.height=height+'px';
- stage.style.setProperty('--u','min(1vw, '+(height*.0145)+'px)');
-}
-function resizePlate(){
- requestAnimationFrame(fitPlate);
-}
-window.addEventListener('resize',resizePlate);
-window.addEventListener('pageshow',resizePlate);
-window.visualViewport?.addEventListener('resize',resizePlate);
-fitPlate();
 function updateFullButton(){
- resizePlate();
- setTimeout(fitPlate,450);
+ window.scrollTo(0,0);
  fullButton.textContent=isFull()?'全画面を終了':'全画面表示';
 }
 document.addEventListener('fullscreenchange',updateFullButton);
