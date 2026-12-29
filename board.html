@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="./img/hakkun_wink.png">
 <title>8×9 コースプレート</title>
 <style>
+@font-face{font-family:"Board Round";src:url("fonts/zen-board.ttf") format("truetype");font-weight:900;font-display:swap}
 @font-face{font-family:"Zen Maru Gothic";src:url("fonts/zen-footer.ttf") format("truetype");font-weight:700;font-display:swap}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:white;font-family:system-ui}
@@ -64,6 +65,7 @@ h1 img{display:block;margin:auto;height:auto;max-width:96%}
 }
 .trial h1 img{width:1.961em;margin:0}
 .trial h1 img+img{width:3.369em}
+main.pixels{background-image:url("plates/grass.svg");background-size:calc(24 * var(--u)) calc(24 * var(--u))}
 .craft #hakkun{background:url("plates/creeper.svg") center / 81% no-repeat}
 .craft h1{font-size:calc(14 * var(--u));top:51.5%}
 .craft h1 img{width:6.254em}
@@ -95,8 +97,18 @@ button[aria-pressed=true]{background:#23323e;color:white}
 .scheduled #en{top:5%}
 .scheduled h1{top:41%}
 .scheduled.craft h1{top:42%;font-size:calc(13.5 * var(--u))}
-article.notice h1{top:46%;font:700 calc(5.2 * var(--u))/1.45 "Hiragino Maru Gothic ProN",sans-serif;letter-spacing:0;text-indent:0;color:#24221f}
+article.notice h1,.notice #en,.trial #en,#time{
+ font-family:"Board Round","Hiragino Maru Gothic ProN",sans-serif;font-weight:900;
+ letter-spacing:0;text-indent:0;
+}
+article.notice h1{top:46%;font-size:calc(5.2 * var(--u));line-height:1.35;color:#403023}
+.notice #en{top:8%;font-size:calc(4.8 * var(--u))}
+article.empty h1{top:49%;font-size:calc(10.3 * var(--u));line-height:1.28}
+article.break h1{top:43%;font-size:calc(22 * var(--u));color:#CF7811}
 article.multiple h1{font-size:calc(3.8 * var(--u))}
+.trial #en{white-space:pre-line;top:5%;font-size:calc(4.6 * var(--u));line-height:1.24}
+.scheduled.trial #en{top:3%;font-size:calc(3.9 * var(--u))}
+.scheduled.trial h1{top:44%}
 nav{max-height:80vh;overflow:auto}
 .status{width:100%;text-align:center;padding:0 0 13px;font-weight:bold}
 </style>
@@ -121,7 +133,7 @@ nav{max-height:80vh;overflow:auto}
 </nav>
 </div>
 <script src="lessons.js?v=board1"></script>
-<script src="board-schedule.js"></script>
+<script src="board-schedule.js?v=19"></script>
 <script>
 const cards=[
  ['初級','Beginner Course','#92C868'],
@@ -129,7 +141,7 @@ const cards=[
  ['上級','Advanced Course','#F5B33C'],
  ['特級','Proficiency Course','#F56206'],
  ['ジュニア','Junior Course','#D09E72'],
- ['体験レッスン','Trial Lesson','#F568B8'],
+ ['体験レッスン','ハック西宮北口校へようこそ！\n楽しんでいってね！','#F568B8'],
  ['マインクラフトデイ','Minecraft Day','#459633']
 ];
 const labels = [['beginner'],['middle'],['advanced'],['proficiency'],['junior'],['experience','lesson'],['minecraft','day']];
@@ -140,6 +152,7 @@ function show(n){
  index=(n+cards.length)%cards.length;
  const [name,en,color]=cards[index];
  stage.style.setProperty('--color',color);
+ stage.classList.toggle('pixels',index===6);
  const trial=index===5;
  plate.className=['grade beginner','grade middle','grade','grade','long','trial','craft'][index];
  document.querySelector('#hakkun').setAttribute('aria-label',index===6?'クリーパー':'パソコンで勉強するはっくん');
@@ -209,11 +222,12 @@ document.onkeydown=e=>{
  if(e.key==='Escape')menu.hidden=true;
  if(e.key==='Enter'&&e.target.tagName!=='BUTTON')toggle();
 };
+const roomNames={'西本教':'本教室','西左G':'G教室','西B教':'本教室','西B姜':'本教室'};
 const rooms=['西本教','西左G','西B教'];
 let room=rooms[0],snapshot=null,automatic=true,previous='',busy=false,failed=false;
 try{const saved=localStorage.getItem('boardRoom');if(rooms.includes(saved))room=saved}catch{}
 const statusLine=menu.querySelector('.status');
-const roomButtons=rooms.map(r=>add(r,()=>setAuto(r),roomPanel));
+const roomButtons=rooms.map(r=>add(roomNames[r]+'（'+r+'）',()=>setAuto(r),roomPanel));
 function setAuto(r){
  room=r;
  try{localStorage.setItem('boardRoom',room)}catch{}
@@ -225,14 +239,16 @@ function info(){
  manualButton.setAttribute('aria-pressed',String(!automatic));
  manual.hidden=automatic;
  roomPanel.hidden=!automatic;
- statusLine.textContent='西宮北口校　'+(automatic?room+'　自動表示':'手動表示')+(failed?'　通信を確認してください':'');
+ statusLine.textContent='西宮北口校　'+(automatic?roomNames[room]+'　自動表示':'手動表示')+(failed?'　通信を確認してください':'');
  roomButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(automatic&&rooms[i]===room)));
 }
-function message(text,note=''){
+function message(text,note='',kind){
+ stage.classList.remove('pixels');
  plate.className='notice';
+ if(kind)plate.classList.add(kind);
  document.querySelector('#hakkun').setAttribute('aria-label','パソコンで勉強するはっくん');
  stage.style.setProperty('--color','#F5B33C');
- document.querySelector('#en').textContent='西宮北口校　'+room;
+ document.querySelector('#en').textContent='西宮北口校　'+roomNames[room];
  const h=document.querySelector('h1');
  h.textContent=text;h.setAttribute('aria-label',text);
  document.querySelector('#time').textContent=note;
@@ -256,7 +272,7 @@ function renderSchedule(force=false){
    if(/^(MinecraftDay|マインクラフトデイ|マイクラデイ)$/i.test(name.replace(/\s/g,'')))return 'マインクラフトデイ';
    return name;
  };
- if(!rows)message(view.message,view.note);
+ if(!rows)message(view.message,view.note,view.kind);
  else if(rows.length>1){
    message(rows.map(l=>display(l)+'　'+range(l)).join('\n'));
    plate.classList.add('multiple');
