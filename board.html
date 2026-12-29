@@ -20,14 +20,17 @@ article{
 img{object-fit:contain}
 footer{position:absolute;bottom:2%;left:3%;right:2%;height:16%;display:flex;align-items:center;gap:2%}
 #hakkun{height:100%;width:12%;object-position:left center}
-#logo{margin-left:auto;width:23%;height:100%;object-position:right center}
+#logo{margin-left:auto;width:15%;height:100%;object-position:right center}
 #en,h1{position:absolute;margin:0;line-height:1.1}
 #en{top:3%;width:100%;font:700 calc(5.4 * var(--u))/1.1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.055em}
 h1{
  top:48%;width:100%;transform:translateY(-50%);color:var(--color);
- font-size:calc(41.5 * var(--u));letter-spacing:.055em;text-indent:.055em;
+ font-size:calc(30 * var(--u));letter-spacing:.055em;text-indent:.055em;
  font-weight:700;white-space:pre-line
 }
+h1 img{display:block;margin:auto;height:auto;max-width:96%}
+h1 img+img{margin-top:.12em}
+.useFont h1{font-family:PlateRound,sans-serif;font-weight:400}
 .long h1{font-size:calc(20.5 * var(--u))}
 .trial h1{font-size:calc(16.8 * var(--u));top:48%}
 p{margin:0;white-space:nowrap;font-size:calc(3.12 * var(--u));font-weight:700}
@@ -43,8 +46,8 @@ button[aria-pressed=true]{background:#23323e;color:white}
 <div id="en" lang="en"></div>
 <h1></h1>
 <footer>
-<p></p>
 <img id="hakkun" alt="はっくん" src="img/hakkun_wink.png">
+<p></p>
 <img id="logo" alt="8×9 ハック キッズプログラミングスクール AI" src="img/logo_new_ver1b.png">
 </footer>
 </article></main>
@@ -58,6 +61,7 @@ const cards=[
  ['ジュニア','Junior Course','#D09E72','#FFFDE5'],
  ['無料体験イベント','Free Experience','#F568B8','#FFFFFF']
 ];
+const labels = [['beginner'],['middle'],['advanced'],['proficiency'],['junior'],['trial','event']];
 const stage=document.querySelector('main'), plate=document.querySelector('article'), menu=document.querySelector('nav');
 let index=0,timer,start;
 function show(n){
@@ -67,7 +71,20 @@ function show(n){
  stage.style.setProperty('--bg',bg);
  const trial=index===5;
  plate.className=trial?'trial':index===4?'long':'';
- document.querySelector('h1').textContent=trial?'無料体験\nイベント':name;
+ const title=document.querySelector('h1');
+ title.setAttribute('aria-label',name);
+ const text=trial?'無料体験\nイベント':name;
+ title.textContent=text;
+ if(!stage.classList.contains('useFont')&&!stage.classList.contains('systemFont')){
+   title.replaceChildren(...labels[index].map(key=>{
+     const image=new Image();
+     image.alt='';
+     image.onerror=()=>{if(title.contains(image))title.textContent=text};
+     image.src='plates/'+key+'.svg';
+     image.style.width=(index<4?2:4)+'em';
+     return image;
+   }));
+ }
  document.querySelector('#en').textContent=en;
  document.querySelector('p').innerHTML=trial?'どうぞ靴を脱いでお入りください。':
  [2,3].includes(index)?'<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は<ruby>挨拶<rt>あいさつ</rt></ruby>を忘れずに！':
@@ -82,6 +99,34 @@ function add(label,action){
 }
 cards.forEach(([name],i)=>add(name,()=>select(i)));
 add('5秒ごとに試す',()=>{select(index);timer=setInterval(()=>show(index+1),5000)});
+// A staff member can preview a local font without uploading it.
+let activeFace;
+const picker=document.createElement('input');
+picker.type='file';
+picker.accept='.ttf,.otf,.woff,.woff2';
+picker.onchange=async()=>{
+ const file=picker.files[0];
+ if(!file)return;
+ try{
+   const face=await new FontFace('PlateRound',await file.arrayBuffer()).load();
+   if(activeFace)document.fonts.delete(activeFace);
+   activeFace=face;
+   document.fonts.add(face);
+   stage.classList.remove('systemFont');
+   stage.classList.add('useFont');
+   select(index);
+ }catch{alert('フォントを読み込めませんでした。')}
+};
+add('ふてほど丸ゴシック',()=>{
+ stage.classList.remove('useFont','systemFont');
+ select(index);
+});
+add('端末の丸ゴシック',()=>{
+ stage.classList.remove('useFont');
+ stage.classList.add('systemFont');
+ select(index);
+});
+add('フォントファイルを試す',()=>{picker.value='';picker.click()});
 function toggle(){
  if(timer)select(index);
  menu.hidden=!menu.hidden;
