@@ -12,24 +12,25 @@ main{
  -webkit-touch-callout:none
 }
 article{
- position:relative;width:calc(90 * var(--u));height:min(88%, 66vw);
+ position:relative;width:calc(94 * var(--u));height:min(92%, 69vw);
  border-radius:calc(2.3 * var(--u));background:var(--bg);color:#161413;
  text-align:center;pointer-events:none;
  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif
 }
-img{position:absolute;object-fit:contain}
-#hakkun{top:3%;height:18%;left:39%;width:22%}
-#logo{bottom:3%;right:2%;width:23%;height:15%;object-position:right bottom}
-#en,h1,p{position:absolute;margin:0;line-height:1.1}
-#en{top:23%;width:100%;font:700 calc(5.4 * var(--u))/1.1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.055em}
+img{object-fit:contain}
+footer{position:absolute;bottom:2%;left:3%;right:2%;height:16%;display:flex;align-items:center;gap:2%}
+#hakkun{height:100%;width:12%;object-position:left center}
+#logo{margin-left:auto;width:23%;height:100%;object-position:right center}
+#en,h1{position:absolute;margin:0;line-height:1.1}
+#en{top:3%;width:100%;font:700 calc(5.4 * var(--u))/1.1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.055em}
 h1{
- top:57%;width:100%;transform:translateY(-50%);color:var(--color);
- font-size:calc(26.3 * var(--u));letter-spacing:.055em;text-indent:.055em;
+ top:48%;width:100%;transform:translateY(-50%);color:var(--color);
+ font-size:calc(41.5 * var(--u));letter-spacing:.055em;text-indent:.055em;
  font-weight:700;white-space:pre-line
 }
-.long h1{font-size:calc(19 * var(--u))}
-.trial h1{font-size:calc(11.8 * var(--u));top:58%}
-p{bottom:5%;left:3%;font-size:calc(3.12 * var(--u));font-weight:700}
+.long h1{font-size:calc(20.5 * var(--u))}
+.trial h1{font-size:calc(16.8 * var(--u));top:48%}
+p{margin:0;white-space:nowrap;font-size:calc(3.12 * var(--u));font-weight:700}
 rt{font-size:.5em}
 nav{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#fff;padding:8px;box-shadow:0 3px 28px #0003;border-radius:18px;width:max-content;max-width:92vw;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
 nav[hidden]{display:none}
@@ -39,11 +40,13 @@ button[aria-pressed=true]{background:#23323e;color:white}
 <body>
 <main tabindex="0" aria-label="タップでメニュー、左右スワイプで切り替え">
 <article id="plate">
-<img id="hakkun" alt="はっくん" src="img/hakkun_wink.png">
 <div id="en" lang="en"></div>
 <h1></h1>
+<footer>
 <p></p>
+<img id="hakkun" alt="はっくん" src="img/hakkun_wink.png">
 <img id="logo" alt="8×9 ハック キッズプログラミングスクール AI" src="img/logo_new_ver1b.png">
+</footer>
 </article></main>
 <nav hidden aria-label="プレート選択"></nav>
 <script>
