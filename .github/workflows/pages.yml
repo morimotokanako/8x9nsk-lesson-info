@@ -34,7 +34,7 @@ jobs:
       - name: 公開ファイルを準備
         run: |
           mkdir -p public/data public/img
-          cp index.html style.css lessons.js admin.html admin.css public/
+          cp index.html style.css lessons.js admin.html admin.css board.html public/
           cp data/lessons.json public/data/
           cp img/hakkun_wink.png img/logo_new_ver1b.png img/notion.jpg img/8x9craft_hakkun.png img/Pictagramming.png img/nas-server.png public/img/
       - name: API取得・公開データ生成

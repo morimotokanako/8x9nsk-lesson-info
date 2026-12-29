@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>8×9 コースプレート</title>
+<style>
+body{margin:0;background:white;font-family:system-ui}
+main{
+ position:fixed;inset:0;display:grid;place-items:center;touch-action:pan-y pinch-zoom;
+ --u:min(1vw,1.45vh);background:var(--color);user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none
+}
+article{
+ position:relative;width:calc(90 * var(--u));height:min(88%, 66vw);
+ border-radius:calc(2.3 * var(--u));background:var(--bg);color:#161413;
+ text-align:center;pointer-events:none;
+ font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif
+}
+img{position:absolute;object-fit:contain}
+#hakkun{top:3%;height:18%;left:39%;width:22%}
+#logo{bottom:3%;right:2%;width:23%;height:15%;object-position:right bottom}
+#en,h1,p{position:absolute;margin:0;line-height:1.1}
+#en{top:23%;width:100%;font:700 calc(5.4 * var(--u))/1.1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:.055em}
+h1{
+ top:57%;width:100%;transform:translateY(-50%);color:var(--color);
+ font-size:calc(26.3 * var(--u));letter-spacing:.055em;text-indent:.055em;
+ font-weight:400;-webkit-text-stroke:.018em;white-space:pre-line
+}
+.long h1{font-size:calc(19 * var(--u))}
+.trial h1{font-size:calc(11.8 * var(--u));top:58%}
+p{bottom:5%;left:3%;font-size:calc(3.12 * var(--u));font-weight:700}
+rt{font-size:.5em}
+nav{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#fff;padding:8px;box-shadow:0 3px 28px #0003;border-radius:18px;width:max-content;max-width:92vw;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+nav[hidden]{display:none}
+button{border:none;font:600 16px system-ui;border-radius:12px;padding:12px 15px;background:#eff2f5;color:#21252a}
+button[aria-pressed=true]{background:#23323e;color:white}
+</style>
+<body>
+<main tabindex="0" aria-label="タップでメニュー、左右スワイプで切り替え">
+<article id="plate">
+<img id="hakkun" alt="はっくん" src="img/hakkun_wink.png">
+<div id="en" lang="en"></div>
+<h1></h1>
+<p></p>
+<img id="logo" alt="8×9 ハック キッズプログラミングスクール AI" src="img/logo_new_ver1b.png">
+</article></main>
+<nav hidden aria-label="プレート選択"></nav>
+<script>
+const cards=[
+ ['初級','Beginner Course','#92C868','#ECF5E4'],
+ ['中級','Intermediate Course','#5CC2F0','#EEF8FD'],
+ ['上級','Advanced Course','#F5B33C','#FEF6E7'],
+ ['特級','Proficiency Course','#F56206','#FEE2D1'],
+ ['ジュニア','Junior Course','#D09E72','#FFFDE5'],
+ ['無料体験イベント','Free Experience','#F568B8','#FFFFFF']
+];
+const stage=document.querySelector('main'), plate=document.querySelector('article'), menu=document.querySelector('nav');
+let index=0,timer,start;
+function show(n){
+ index=(n+cards.length)%cards.length;
+ const [name,en,color,bg]=cards[index];
+ stage.style.setProperty('--color',color);
+ stage.style.setProperty('--bg',bg);
+ const trial=index===5;
+ plate.className=trial?'trial':index===4?'long':'';
+ document.querySelector('h1').textContent=trial?'無料体験\nイベント':name;
+ document.querySelector('#en').textContent=en;
+ document.querySelector('p').innerHTML=trial?'どうぞ靴を脱いでお入りください。':
+ [2,3].includes(index)?'<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は<ruby>挨拶<rt>あいさつ</rt></ruby>を忘れずに！':
+ '<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は<ruby>挨拶<rt>あいさつ</rt></ruby>をしよう'+(index===1?'':'ね')+'！';
+ document.title=name+' | 8×9 コースプレート';
+ [...menu.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ menu.hidden=true;
+}
+function select(n){clearInterval(timer);timer=null;show(n)}
+function add(label,action){
+ const b=document.createElement('button');b.textContent=label;b.onclick=action;menu.append(b);
+}
+cards.forEach(([name],i)=>add(name,()=>select(i)));
+add('5秒ごとに試す',()=>{select(index);timer=setInterval(()=>show(index+1),5000)});
+function toggle(){
+ if(timer)select(index);
+ menu.hidden=!menu.hidden;
+}
+stage.onpointerdown=e=>{start=e.clientX;stage.setPointerCapture(e.pointerId)};
+stage.onpointerup=e=>{
+ const dx=e.clientX-start;
+ if(Math.abs(dx)>45)select(index+(dx<0?1:-1));else toggle();
+};
+document.onkeydown=e=>{
+ if(e.key==='ArrowRight')select(index+1);
+ if(e.key==='ArrowLeft')select(index-1);
+ if(e.key==='Escape')select(index);
+ if(e.key==='Enter'&&e.target.tagName!=='BUTTON')toggle();
+};
+show(0);
+</script></body></html>
