@@ -1,0 +1,371 @@
+@font-face {
+  font-family: 'Board Round';
+  src: url('fonts/zen-board.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zen Maru Gothic';
+  src: url('fonts/zen-footer.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+/* Only #display enters fullscreen. #surface contains both plate and menu. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
+}
+body {
+  font-family: system-ui;
+}
+#display {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
+#display:fullscreen {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+#display:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+#surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+#viewportDebug {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #222;
+  color: white;
+  padding: 6px;
+  z-index: 5;
+  font: 12px monospace;
+  pointer-events: none;
+}
+main {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: pan-y pinch-zoom;
+  --u: min(1vw, 1.45vh);
+  background: var(--color);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@supports (width: 1cqh) {
+  main {
+    --u: min(1cqw, 1.45cqh);
+  }
+}
+/* Plate and footer */
+article {
+  position: relative;
+  width: calc(94 * var(--u));
+  height: 92%;
+  max-height: 69vw;
+  flex: none;
+  border-radius: calc(2.3 * var(--u));
+  background: #fff;
+  color: #161413;
+  text-align: center;
+  pointer-events: none;
+  font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif;
+}
+img {
+  object-fit: contain;
+}
+footer {
+  position: absolute;
+  bottom: 3%;
+  left: 0%;
+  right: 0%;
+  height: 16%;
+  display: grid;
+  grid-template-rows: 100%;
+  grid-template-columns: 14% 68% 16%;
+  align-items: center;
+}
+#hakkun {
+  height: 100%;
+  aspect-ratio: 1;
+  justify-self: center;
+  background: url('img/hakkun_poses.png') 3.4% 79.32% / 458.33% auto no-repeat;
+}
+#logo {
+  width: 94%;
+  height: auto;
+  justify-self: end;
+}
+#en,
+h1 {
+  position: absolute;
+  margin: 0;
+  line-height: 1.1;
+}
+#en {
+  top: 12%;
+  width: 100%;
+  text-indent: 0.055em;
+  font:
+    700 calc(5 * var(--u)) / 1.1 'Arial Rounded MT Bold',
+    'Trebuchet MS',
+    sans-serif;
+  letter-spacing: 0.055em;
+}
+h1 {
+  top: 51%;
+  width: 100%;
+  transform: translateY(-50%);
+  color: var(--color);
+  font-size: calc(30 * var(--u));
+  letter-spacing: 0.055em;
+  text-indent: 0.055em;
+  font-weight: 400;
+  font-synthesis: none;
+  white-space: pre-line;
+}
+.grade h1 {
+  letter-spacing: 0.25em;
+  text-indent: 0.25em;
+}
+h1 img {
+  display: block;
+  margin: auto;
+  height: auto;
+  max-width: 96%;
+}
+/* Use the same scale for both Minecraft lines (1000 SVG units per em). */
+.grade h1 img {
+  width: 2.25em;
+}
+.beginner h1 {
+  color: #7bb64f;
+}
+.middle h1 {
+  color: #409dc5;
+}
+.long h1,
+.trial h1,
+.craft h1 {
+  letter-spacing: 0;
+  text-indent: 0;
+}
+.long h1 {
+  font-size: calc(24.5 * var(--u));
+}
+.long h1 img {
+  width: 3.388em;
+}
+.trial h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  font-size: calc(16 * var(--u));
+  white-space: nowrap;
+}
+.trial h1 img {
+  width: 1.961em;
+  margin: 0;
+}
+.trial h1 img + img {
+  width: 3.369em;
+}
+main.pixels {
+  background-image: url('plates/grass.svg');
+  background-size: calc(24 * var(--u)) calc(24 * var(--u));
+}
+.craft #hakkun {
+  background: url('plates/creeper.svg') center / 81% no-repeat;
+}
+.craft h1 {
+  font-size: calc(14 * var(--u));
+  top: 51.5%;
+}
+.craft h1 img {
+  width: 6.254em;
+}
+.craft h1 img + img {
+  width: 1.902em;
+  margin-top: 0.2em;
+}
+.craft #en {
+  top: 9%;
+}
+p {
+  font-family:
+    'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic', Meiryo, sans-serif;
+  margin: 0;
+  white-space: nowrap;
+  text-align: left;
+  font-size: calc(2.8 * var(--u));
+  font-weight: bold;
+  line-height: 1.2;
+}
+p:has(.reading) {
+  padding-top: 0.36em;
+}
+.reading {
+  display: inline-block;
+  position: relative;
+}
+.reading::before {
+  content: attr(data-kana);
+  display: block;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 89%;
+  font-size: 0.5em;
+  line-height: 1;
+  white-space: nowrap;
+}
+/* Staff controls */
+nav {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 16px;
+  box-shadow: 0 4px 36px #16253b38;
+  border-radius: 22px;
+  width: min(720px, 88vw);
+  border: 1px solid #dbe2e4;
+}
+.controls,
+.choices {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.controls {
+  border-bottom: 1px solid #dbe2e4;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.controls button {
+  flex: 1;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  border: none;
+  font: 600 16px system-ui;
+  border-radius: 12px;
+  padding: 12px 15px;
+  background: #eff2f5;
+  color: #21252a;
+  min-height: 46px;
+  cursor: pointer;
+}
+button[aria-pressed='true'] {
+  background: #23323e;
+  color: white;
+}
+#manual button {
+  border: 1px solid #bcc5cd;
+}
+#manual button[aria-pressed='true'] {
+  border-color: #23323e;
+}
+/* Scheduled lessons and notices */
+#time {
+  position: absolute;
+  top: 74%;
+  width: 100%;
+  transform: translateY(-50%);
+  font:
+    bold calc(4.25 * var(--u)) / 1 'Arial Rounded MT Bold',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.scheduled #en {
+  top: 5%;
+}
+.scheduled h1 {
+  top: 41%;
+}
+.scheduled.craft h1 {
+  top: 42%;
+  font-size: calc(13.5 * var(--u));
+}
+article.notice h1,
+.notice #en,
+.trial #en,
+#time {
+  font-family: 'Board Round', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-indent: 0;
+}
+article.notice h1 {
+  top: 46%;
+  font-size: calc(5.2 * var(--u));
+  line-height: 1.35;
+  color: #403023;
+}
+.notice #en {
+  top: 8%;
+  font-size: calc(4.8 * var(--u));
+}
+article.empty h1 {
+  top: 49%;
+  font-size: calc(10.3 * var(--u));
+  line-height: 1.28;
+}
+article.break h1 {
+  top: 43%;
+  font-size: calc(22 * var(--u));
+  color: #cf7811;
+}
+article.multiple h1 {
+  font-size: calc(3.8 * var(--u));
+}
+.trial #en {
+  white-space: pre-line;
+  top: 5%;
+  font-size: calc(4.6 * var(--u));
+  line-height: 1.24;
+}
+.scheduled.trial #en {
+  top: 3%;
+  font-size: calc(3.9 * var(--u));
+}
+.scheduled.trial h1 {
+  top: 44%;
+}
+nav {
+  max-height: 80vh;
+  overflow: auto;
+}
+.status {
+  width: 100%;
+  text-align: center;
+  padding: 0 0 13px;
+  font-weight: bold;
+}

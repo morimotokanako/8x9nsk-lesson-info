@@ -15,6 +15,24 @@
 
 ## iPad用コースプレート
 
+| ファイル | 担当 |
+| --- | --- |
+| `board.html` | 表示要素とファイルの読み込み順 |
+| `board.css` | プレートの配置・配色・書体・メニュー |
+| `board.js` | コース描画、手動操作、予定取得と更新 |
+| `board-fullscreen.js` | 全画面の開始・解除、画面位置の調整、診断表示 |
+| `board-schedule.js` | 教室と時刻に応じた予定の判定 |
+| `lessons.js` | PC版と共有する予定の検証と抽出 |
+
+### 全画面の確認
+
+`board.html?debug=1` で画面の高さ、スクロール位置、外側と内側の表示位置を下端に表示します。通常のURLでは表示しません。通常表示から全画面に入り、メニューとブラウザの両方から解除して確認します。
+
+- `node tests/board-fullscreen.test.cjs` は座標の補正を確認します。
+- PlaywrightとChromiumのある開発環境では、ローカルサーバー起動後に `node tests/board-browser.cjs http://127.0.0.1:8000/board.html` で全画面を3往復し、遅れて発生する位置ずれも検証できます。予定はテストデータを使います。
+
+### 使い方
+
 公開後、iPadのSafariで [案内板の公開URL](https://morimotokanako.github.io/8x9nsk-lesson-info/board.html) を開き、共有メニューから「ホーム画面に追加」を選びます。「ウェブアプリとして開く」が表示されたらオンにして追加します。ホーム画面の「コースプレート」から起動するとアドレスバーなしで表示されます。起動先と表示モードは `board.webmanifest` に設定しています。
 
 ブラウザで開いた場合はプレートをタップし、「全画面表示」を選びます。対応端末では同じメニューで「全画面を終了」できます。全画面表示が使えない場合はホーム画面から起動してください。
@@ -27,7 +45,7 @@ LessonInfo公開JSONを5分ごとに取得し、日本時間の当日分を毎�
 
 見出しの初期表示は[ふてほど丸ゴシック](https://infiniterainbow.booth.pm/items/6468734)（絵に描いた虹、SIL OFL 1.1）で組んだコース名のSVG画像です。[フォントマイスター](https://font-meister.com/fonts/ふてほど丸ゴシック)の試し書きを使用しています。フォント本体は含みません。フッターと案内文には [Zen Maru Gothic](https://github.com/googlefonts/zen-marugothic) の太字を使用しています。現在の文言に必要な文字だけを収録し、ライセンスを `fonts/OFL.txt` に同梱しています。
 
-見出しの色・名称を変更する際は `plates/` の該当SVGも更新してください。配色・コース名は `board.html` 内の `cards` で管理します。mainへのpush後、Pagesの公開処理が成功したら、iPadでページを再読み込みしてください。
+見出しの色・名称を変更する際は `plates/` の該当SVGも更新してください。配色・コース名は `board.js` 内の `cards` で管理します。mainへのpush後、Pagesの公開処理が成功したら、iPadでページを再読み込みしてください。
 
 ## ページ仕様
 
