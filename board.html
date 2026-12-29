@@ -13,7 +13,7 @@ main{
 }
 article{
  position:relative;width:calc(94 * var(--u));height:min(92%, 69vw);
- border-radius:calc(2.3 * var(--u));background:var(--bg);color:#161413;
+ border-radius:calc(2.3 * var(--u));background:#fff;color:#161413;
  text-align:center;pointer-events:none;
  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif
 }
@@ -61,21 +61,20 @@ button[aria-pressed=true]{background:#23323e;color:white}
 <nav hidden aria-label="プレート選択"></nav>
 <script>
 const cards=[
- ['初級','Beginner Course','#92C868','#ECF5E4'],
- ['中級','Intermediate Course','#5CC2F0','#EEF8FD'],
- ['上級','Advanced Course','#F5B33C','#FEF6E7'],
- ['特級','Proficiency Course','#F56206','#FEE2D1'],
- ['ジュニア','Junior Course','#D09E72','#FFFDE5'],
- ['無料体験イベント','Free Experience','#F568B8','#FFFFFF']
+ ['初級','Beginner Course','#92C868'],
+ ['中級','Intermediate Course','#5CC2F0'],
+ ['上級','Advanced Course','#F5B33C'],
+ ['特級','Proficiency Course','#F56206'],
+ ['ジュニア','Junior Course','#D09E72'],
+ ['無料体験イベント','Free Experience','#F568B8']
 ];
 const labels = [['beginner'],['middle'],['advanced'],['proficiency'],['junior'],['trial','event']];
 const stage=document.querySelector('main'), plate=document.querySelector('article'), menu=document.querySelector('nav');
 let index=0,timer,start;
 function show(n){
  index=(n+cards.length)%cards.length;
- const [name,en,color,bg]=cards[index];
+ const [name,en,color]=cards[index];
  stage.style.setProperty('--color',color);
- stage.style.setProperty('--bg',bg);
  const trial=index===5;
  plate.className=trial?'trial':index===4?'long':'';
  const title=document.querySelector('h1');
