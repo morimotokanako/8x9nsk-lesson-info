@@ -143,3 +143,15 @@ footer { text-align: center; font-size: 12px; letter-spacing: .06em; color: var(
 }
 
 .sub-icon img { display: block; width: 78%; height: 78%; object-fit: contain; border-radius: 5px; }
+
+.footer-links { display: inline-flex; align-items: center; }
+@media (min-width: 801px) and (min-height: 901px) { .lesson-home .admin-link { margin: 0 0 0 18px; } }
+#board-qr { border: 0; border-radius: 20px; padding: 24px; text-align: center; color: inherit; }
+#board-qr::backdrop { background: rgb(0 0 0 / 40%); }
+#board-qr img { display: block; margin: 8px auto; max-width: 100%; height: auto; }
+#board-qr p { margin: 0 0 16px; font-size: 14px; }
+#board-qr button { border: 0; border-radius: 24px; padding: 10px 28px; background: #357151; color: white; font: inherit; cursor: pointer; }
+@media (max-width: 800px) {
+  .lesson-home .footer-links { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+  .lesson-home .footer-links .admin-link { margin: 0; }
+}

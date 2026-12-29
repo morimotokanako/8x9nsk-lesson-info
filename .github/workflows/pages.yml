@@ -39,9 +39,9 @@ jobs:
           mkdir -p public/plates public/fonts
           cp fonts/zen-footer.ttf fonts/zen-board.ttf fonts/OFL.txt public/fonts/
           cp plates/*.svg public/plates/
-          cp index.html style.css lessons.js admin.html admin.css board.html board.css board.js board-fullscreen.js board-schedule.js board.webmanifest public/
+          cp index.html board-qr.js style.css lessons.js admin.html admin.css board.html board.css board.js board-fullscreen.js board-schedule.js board.webmanifest public/
           cp data/lessons.json public/data/
-          cp img/hakkun_poses.png img/hakkun_wink.png img/logo_new_ver1b.png img/notion.jpg img/8x9craft_hakkun.png img/Pictagramming.png img/nas-server.png public/img/
+          cp img/board-qr.png img/hakkun_poses.png img/hakkun_wink.png img/logo_new_ver1b.png img/notion.jpg img/8x9craft_hakkun.png img/Pictagramming.png img/nas-server.png public/img/
       - name: API取得・公開データ生成
         env:
           HACK_RESERVATION_API_TOKEN: ${{ secrets.HACK_RESERVATION_API_TOKEN }}

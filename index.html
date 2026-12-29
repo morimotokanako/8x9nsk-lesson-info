@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edf5ee">
   <title>レッスンの入口 | 8×9</title>
-  <link rel="stylesheet" href="style.css?v=20261023-links">
+  <link rel="stylesheet" href="style.css?v=20261229-board">
   <script src="lessons.js?v=20261023-active" defer></script>
 </head>
 <body class="lesson-home">
@@ -46,6 +46,19 @@
     </section>
     <p class="tab-note">リンクは新しいタブでひらきます。</p>
   </main>
-  <footer>© 2026 t.yano k.morimoto / キッズAIプログラミングスクールハック 西宮北口教室<a class="admin-link" href="admin.html">管理・更新</a></footer>
+  <footer>© 2026 t.yano k.morimoto / キッズAIプログラミングスクールハック 西宮北口教室
+    <span class="footer-links">
+      <a class="admin-link" href="admin.html">管理・更新</a>
+      <a class="admin-link" href="board.html" target="_blank" rel="noopener">コースプレート</a>
+      <a class="admin-link" href="img/board-qr.png" id="show-board-qr" aria-haspopup="dialog" aria-controls="board-qr">QRコード</a>
+    </span>
+  </footer>
+  <dialog id="board-qr" aria-labelledby="board-qr-title">
+    <strong id="board-qr-title">コースプレート</strong>
+    <img src="img/board-qr.png" alt="コースプレートの公開URLのQRコード" width="246" height="246">
+    <p>iPadのカメラで読み取ってください。</p>
+    <form method="dialog"><button>閉じる</button></form>
+  </dialog>
+  <script src="board-qr.js" defer></script>
 </body>
 </html>
