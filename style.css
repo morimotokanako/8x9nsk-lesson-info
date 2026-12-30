@@ -54,7 +54,7 @@ h3 { margin: 0; line-height: 1.5; font-size: 23px; }
 .card-action { display: flex; align-items: center; justify-content: center; gap: 18px; background: var(--tint); color: var(--tone); font-size: 13px; font-weight: 700; border-radius: 12px; padding: 12px 8px; margin-top: 23px; }
 .card-action > span { font-size: 18px; }
 .tools { margin-top: 36px; }
-.sub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.sub-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .sub-card { border-radius: 22px; padding: 22px 10px 23px; }
 .sub-icon { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 21px; background: var(--tint); font-size: 33px; }
 .pink { --tint: #fceef0; }
